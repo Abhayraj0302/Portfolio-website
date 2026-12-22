@@ -7,7 +7,7 @@ import sharp from "sharp"
 
 const root = new URL("..", import.meta.url).pathname
 const portrait = process.argv[2] ?? join(root, "docs/image_5d2c91a3.jpg")
-const lineDrawing = process.argv[3] ?? join(root, "docs/image_f894ef4d.jpg")
+const lineDrawing = process.argv[3] ?? join(root, "docs/image_a6c4deb.jpg")
 const SIZE = 320
 
 async function squareCrop(input) {

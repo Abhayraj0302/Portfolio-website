@@ -1,9 +1,12 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
-import { useReducedMotion } from "motion/react"
 
-import { decodeAudioData, getAudioContext } from "@/lib/soundcn/sound-engine"
+import {
+  decodeAudioData,
+  ensureRunning,
+  getAudioContext,
+} from "@/lib/soundcn/sound-engine"
 import type {
   SoundAsset,
   UseSoundOptions,
@@ -33,8 +36,8 @@ export function useSound(
   const gainRef = useRef<GainNode | null>(null)
   const bufferRef = useRef<AudioBuffer | null>(null)
 
-  const shouldReduceMotion = useReducedMotion()
-  const soundEnabled = _soundEnabled && !shouldReduceMotion
+  // Sound is not motion: "Reduce motion" (common on phones) no longer mutes it.
+  const soundEnabled = _soundEnabled
 
   useEffect(() => {
     let cancelled = false
@@ -64,40 +67,49 @@ export function useSound(
 
   const play = useCallback(
     (overrides?: { volume?: number; playbackRate?: number }) => {
-      if (!soundEnabled || !bufferRef.current) return
+      if (!soundEnabled) return
 
       const ctx = getAudioContext()
+      ensureRunning(ctx)
 
-      if (ctx.state === "suspended") {
-        ctx.resume()
+      const start = (buffer: AudioBuffer) => {
+        if (interrupt && sourceRef.current) {
+          stop()
+        }
+
+        const source = ctx.createBufferSource()
+        const gain = ctx.createGain()
+
+        source.buffer = buffer
+        source.playbackRate.value = overrides?.playbackRate ?? playbackRate
+        gain.gain.value = overrides?.volume ?? volume
+
+        source.connect(gain)
+        gain.connect(ctx.destination)
+
+        source.onended = () => {
+          setIsPlaying(false)
+          onEnd?.()
+        }
+
+        source.start(0)
+        sourceRef.current = source
+        gainRef.current = gain
+        setIsPlaying(true)
+        onPlay?.()
       }
 
-      if (interrupt && sourceRef.current) {
-        stop()
+      if (bufferRef.current) {
+        start(bufferRef.current)
+      } else {
+        // Not decoded yet (first tap right after load): play once it is.
+        void decodeAudioData(sound.dataUri).then((buffer) => {
+          bufferRef.current = buffer
+          start(buffer)
+        })
       }
-
-      const source = ctx.createBufferSource()
-      const gain = ctx.createGain()
-
-      source.buffer = bufferRef.current
-      source.playbackRate.value = overrides?.playbackRate ?? playbackRate
-      gain.gain.value = overrides?.volume ?? volume
-
-      source.connect(gain)
-      gain.connect(ctx.destination)
-
-      source.onended = () => {
-        setIsPlaying(false)
-        onEnd?.()
-      }
-
-      source.start(0)
-      sourceRef.current = source
-      gainRef.current = gain
-      setIsPlaying(true)
-      onPlay?.()
     },
-    [soundEnabled, playbackRate, volume, interrupt, stop, onPlay, onEnd]
+    [soundEnabled, playbackRate, volume, interrupt, stop, onPlay, onEnd, sound.dataUri]
   )
 
   const pause = useCallback(() => {

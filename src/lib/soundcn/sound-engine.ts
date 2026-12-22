@@ -3,9 +3,59 @@ const bufferCache = new Map<string, AudioBuffer>()
 
 export function getAudioContext(): AudioContext {
   if (!audioContext) {
-    audioContext = new AudioContext()
+    const Ctx =
+      window.AudioContext ??
+      (window as unknown as { webkitAudioContext: typeof AudioContext })
+        .webkitAudioContext
+    audioContext = new Ctx()
+    bindGestureUnlock(audioContext)
   }
   return audioContext
+}
+
+/**
+ * Mobile browsers keep audio locked until a user gesture. iOS also needs a
+ * sound started inside that gesture, and can leave the context "interrupted"
+ * (not "suspended") after a call or app switch, so resume on any non-running
+ * state.
+ */
+export function ensureRunning(ctx: AudioContext) {
+  if (ctx.state !== "running") {
+    void ctx.resume().catch(() => {})
+  }
+}
+
+function playSilence(ctx: AudioContext) {
+  const source = ctx.createBufferSource()
+  source.buffer = ctx.createBuffer(1, 1, 22050)
+  source.connect(ctx.destination)
+  source.start(0)
+}
+
+function bindGestureUnlock(ctx: AudioContext) {
+  if (typeof document === "undefined") return
+
+  // touchend/click/keydown grant user activation on iOS; touchstart does not.
+  const events = ["touchend", "pointerup", "click", "keydown"] as const
+
+  const unlock = () => {
+    ensureRunning(ctx)
+    playSilence(ctx)
+    if (ctx.state === "running") {
+      events.forEach((event) =>
+        document.removeEventListener(event, unlock, true)
+      )
+    }
+  }
+
+  events.forEach((event) =>
+    document.addEventListener(event, unlock, { capture: true, passive: true })
+  )
+
+  // Coming back to the tab after a call or app switch.
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") ensureRunning(ctx)
+  })
 }
 
 export async function decodeAudioData(dataUri: string): Promise<AudioBuffer> {
@@ -41,9 +91,7 @@ export async function playSound(
 ): Promise<SoundPlayback> {
   const { volume = 1, playbackRate = 1, onEnd } = options
   const ctx = getAudioContext()
-  if (ctx.state === "suspended") {
-    await ctx.resume()
-  }
+  ensureRunning(ctx)
 
   const buffer = await decodeAudioData(dataUri)
   const source = ctx.createBufferSource()
