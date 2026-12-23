@@ -25,7 +25,7 @@ export const USER: User = {
     },
   ],
   about: `- AI undergrad (2nd year, MITS Gwalior) building native Android apps with Kotlin & Jetpack Compose.
-- Exploring Python backends (FastAPI) and Agentic AI: RAG, LangChain, LangGraph.
+- Exploring Python backends and Agentic AI: RAG, LangChain, LangGraph.
 `,
   avatar: "/images/avatar-portrait.webp",
   avatarLight: "/images/avatar-line.webp",
