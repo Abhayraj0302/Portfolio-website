@@ -146,6 +146,16 @@ No programming language is currently listed as mastered.
 | Git and GitHub | Confident | Version control, branching, and personal project management |
 | Android Studio | `[PLACEHOLDER: Confirm level]` | `[PLACEHOLDER: Describe use]` |
 
+### Portfolio Stack Section (owner-approved, revised 2026-12-23)
+
+The website's Stack section lists exactly these items, in this order, without proficiency levels, as specified by the owner. Java is no longer shown on the site.
+
+- **Language:** C++, Kotlin, Python
+- **Android:** Jetpack Compose, Android SDK, Material 3, MVVM Architecture, Dependency Injection (Hilt), Local Persistence (Room, DataStore), Networking (Retrofit, OkHttp), Coroutines & Reactive Flows, Navigation Compose, Authentication & Security, Unit Testing, Offline-First Architecture
+- **Backend & Database:** FastAPI, RESTful API Development, Authentication & Authorization (JWT, OAuth 2.0), MongoDB Atlas, Firebase (Auth, Firestore, FCM)
+- **AI:** Retrieval-Augmented Generation (RAG), Agentic AI (LangChain, LangGraph), LLM Integration, Prompt Engineering, Vector Search & Embeddings
+- **Tools:** Git & GitHub, Android Studio, IntelliJ IDEA, VS Code, Postman, Gradle (Kotlin DSL)
+
 ## Projects
 
 ### 1. SpendLite
