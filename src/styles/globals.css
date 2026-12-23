@@ -463,3 +463,18 @@ html[data-intro="play"] [data-intro-fade] {
 [data-intro-fade] {
   transition: opacity 0.8s ease-out;
 }
+
+/* Circular theme reveal (src/lib/theme-transition.ts, after Magic UI) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-theme-transition="active"]::view-transition-group(root) {
+  animation-duration: var(--theme-transition-duration);
+}
+
+html[data-theme-transition="active"]::view-transition-new(root) {
+  clip-path: var(--theme-transition-clip-from);
+}

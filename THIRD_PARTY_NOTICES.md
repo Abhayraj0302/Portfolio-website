@@ -39,6 +39,7 @@ project's own pixel grid (`src/lib/pixel-glyphs.ts`).
 
 - Brand icons: [Simple Icons](https://simpleicons.org), CC0 1.0.
 - Icons: [Hugeicons](https://hugeicons.com) free set (MIT), [Lucide](https://lucide.dev) (ISC), [Tabler Icons](https://tabler.io/icons) (MIT).
+- Theme reveal: the circular View Transition from [Magic UI](https://magicui.design/docs/components/animated-theme-toggler)'s Animated Theme Toggler (MIT), adapted in `src/lib/theme-transition.ts`.
 - Sounds: "click-soft" and "metal-click" from [soundcn](https://soundcn.xyz), CC0, with the playback hook from chanhdai.com (MIT).
 - Feedback: [@rexa-developer/tiks](https://github.com/rexa-developer/tiks) (MIT), [web-haptics](https://www.npmjs.com/package/web-haptics) (MIT).
 - Fonts: [Geist](https://vercel.com/font) (OFL 1.1), [Caveat](https://fonts.google.com/specimen/Caveat) (OFL 1.1).

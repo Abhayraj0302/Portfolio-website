@@ -1,9 +1,11 @@
 "use client"
 
+import { useRef } from "react"
 import { useTheme } from "next-themes"
 import { useHotkeys } from "react-hotkeys-hook"
 
 import { META_THEME_COLORS } from "@/config/site"
+import { startThemeTransition } from "@/lib/theme-transition"
 import { useClickSound } from "@/hooks/soundcn/use-click-sound"
 import { useMetaColor } from "@/hooks/use-meta-color"
 import {
@@ -20,16 +22,22 @@ export function ThemeToggle() {
   const [click] = useClickSound()
 
   const { setMetaColor } = useMetaColor()
+  const buttonRef = useRef<HTMLButtonElement>(null)
 
   const switchTheme = () => {
     const next = resolvedTheme === "dark" ? "light" : "dark"
 
     click()
-    setTheme(next)
-    setMetaColor(
-      resolvedTheme === "dark"
-        ? META_THEME_COLORS.light
-        : META_THEME_COLORS.dark
+    // The new theme is revealed by a circle growing from this button.
+    startThemeTransition(
+      next,
+      () => {
+        setTheme(next)
+        setMetaColor(
+          next === "light" ? META_THEME_COLORS.light : META_THEME_COLORS.dark
+        )
+      },
+      { origin: buttonRef.current, duration: 390 }
     )
   }
 
@@ -40,6 +48,7 @@ export function ThemeToggle() {
       <TooltipTrigger
         render={
           <Button
+            ref={buttonRef}
             className="relative touch-manipulation border-none"
             variant="ghost"
             size="icon-sm"
