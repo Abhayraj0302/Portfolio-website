@@ -6,6 +6,8 @@ import dynamic from "next/dynamic"
 import { META_THEME_COLORS, SITE_INFO } from "@/config/site"
 import { fontVariables } from "@/lib/fonts"
 import { cn } from "@/lib/utils"
+import { introBootScript } from "@/components/intro/intro-boot"
+import { IntroReveal } from "@/components/intro/intro-reveal"
 import { Providers } from "@/components/providers"
 import { SiteBottomNav } from "@/components/site-bottom-nav"
 import { SiteFooterCad } from "@/components/site-footer-cad"
@@ -63,6 +65,9 @@ export default function RootLayout({
     <html lang="en" className={cn("dark", fontVariables)} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script
+          dangerouslySetInnerHTML={{ __html: `(${introBootScript.toString()})()` }}
+        />
       </head>
 
       <body>
@@ -80,6 +85,7 @@ export default function RootLayout({
             </div>
             <SiteBottomNav />
             <ScrollToTop />
+            <IntroReveal />
           </div>
         </Providers>
       </body>

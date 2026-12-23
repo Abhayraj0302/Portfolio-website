@@ -1,3 +1,4 @@
+import { BlockReveal } from "@/components/intro/block-reveal"
 import { USER } from "@/features/portfolio/data/user"
 
 import { ArMarkIsometric } from "./ar-mark-isometric"
@@ -8,8 +9,14 @@ import { PronounceMyName } from "./pronounce-my-name"
 
 export function ProfileHeader() {
   return (
-    <div className="screen-line-bottom grid grid-cols-[auto_1fr] grid-rows-[1fr_auto] overflow-y-clip border-x border-x-line after:z-1">
-      <figure className="relative col-span-2 p-2 sm:col-span-1 sm:col-start-2 sm:px-4 sm:py-2">
+    <div
+      data-intro-hero=""
+      className="screen-line-bottom grid grid-cols-[auto_1fr] grid-rows-[1fr_auto] overflow-y-clip border-x border-x-line after:z-1"
+    >
+      <figure
+        data-intro-fade=""
+        className="relative col-span-2 p-2 sm:col-span-1 sm:col-start-2 sm:px-4 sm:py-2"
+      >
         <ArMarkIsometric />
 
         {/* w-36 needs ~1088px before the gutter can hold it without clipping,
@@ -30,7 +37,16 @@ export function ProfileHeader() {
       <div className="flex flex-col sm:row-span-2 sm:row-start-1">
         <div className="screen-line-top mt-auto shrink-0 border-r border-line">
           <div className="-mx-px my-0 flex outline-none">
-            <div className="relative z-10 size-30 rounded-full min-[24rem]:size-32 sm:size-40">
+            <div
+              data-intro-avatar=""
+              className="relative z-10 size-30 rounded-full min-[24rem]:size-32 sm:size-40"
+            >
+              <BlockReveal
+                box
+                delay={0.05}
+                className="size-full rounded-[inherit]"
+                contentClassName="size-full rounded-[inherit]"
+              >
               <img
                 className="block size-full rounded-[inherit] object-cover select-none dark:hidden"
                 src={USER.avatarLight}
@@ -41,6 +57,7 @@ export function ProfileHeader() {
                 src={USER.avatar}
                 alt={`${USER.displayName}, portrait`}
               />
+              </BlockReveal>
               <div className="pointer-events-none absolute inset-0 rounded-[inherit] inset-ring-1 inset-ring-foreground dark:inset-ring-foreground/20" />
 
               {/* The label assumes size-40 (sm+); the gutter fits it from lg. */}
@@ -60,7 +77,7 @@ export function ProfileHeader() {
               className="-translate-y-px text-2xl/none font-medium tracking-tight"
              
             >
-              {USER.displayName}
+              <BlockReveal as="span">{USER.displayName}</BlockReveal>
             </h1>
 
             {USER.namePronunciationUrl && (

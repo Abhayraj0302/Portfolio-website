@@ -449,3 +449,17 @@
 
   font-size: var(--typeset-size);
 }
+
+/* First-visit intro (src/components/intro). Unlayered so it beats utilities. */
+html[data-intro="play"] [data-intro-cover] {
+  display: block;
+}
+
+html[data-intro="play"] [data-intro-content],
+html[data-intro="play"] [data-intro-fade] {
+  opacity: 0;
+}
+
+[data-intro-fade] {
+  transition: opacity 0.8s ease-out;
+}
