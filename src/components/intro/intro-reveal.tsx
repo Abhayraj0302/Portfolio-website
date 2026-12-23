@@ -9,7 +9,7 @@ import { setIntroPhase, useIntroPhase } from "./intro-store"
  * First-visit intro plate, drawn over the real page and measured from it.
  *
  * A faint grid fades in, then the drawing's guides drop in: the column's
- * borders, the content edges inside its padding and the centre line. Rows run
+ * borders and the content edges inside its padding. Rows run
  * across at the header and the profile header, crosshairs mark where they
  * meet, and dimension lines count up to the real pixel sizes. The profile
  * header sits underneath in blocks (BlockReveal); everything else waits under
@@ -212,11 +212,9 @@ export function IntroReveal() {
   }
 
   const m = frame
-  const mid = Math.round((m.outerL + m.outerR) / 2)
   const cols = [
     { x: m.outerL },
     { x: m.left, faint: true },
-    { x: mid, faint: true },
     { x: m.right, faint: true },
     { x: m.outerR },
   ]
@@ -269,7 +267,7 @@ export function IntroReveal() {
           }}
         />
 
-        {/* Column guides drop in: borders bright, content edges and centre faint */}
+        {/* Column guides drop in: borders bright, content edges faint */}
         {cols.map((c, i) => (
           <motion.span
             key={`c${i}`}
